@@ -3,10 +3,13 @@
 // import viteLogo from '/vite.svg'
 // import './App.css'
 
-import { useShoppingList } from "./store/useShoppingList"
+import ItemForm from "./components/forms/ItemForm"
+import ItemList from "./components/lists/ItemList"
+import TotalFooter from "./components/lists/TotalFooter"
+// import { useShoppingList } from "./store/useShoppingList"
 
 function App() {
-  const { items, addItem, removeItem, clear } = useShoppingList()
+  // const { items, addItem, removeItem, clear } = useShoppingList()
 
   return (
     <main className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-50">
@@ -15,7 +18,12 @@ function App() {
           <h1 className="text-2xl font-bold">Shopping Lists</h1>
           <p className="text-sm opacity-70">Hallo</p>
         </header>
-        <section className="space-y-4 rounded-2xl border border-slate-200/60 p-2 bg-white shadow-sm dark:bg-slate-900 dark:text-slate-50">
+
+        <ItemForm />
+        <ItemList />
+        <TotalFooter />
+        
+        {/* <section className="space-y-4 rounded-2xl border border-slate-200/60 p-2 bg-white shadow-sm dark:bg-slate-900 dark:text-slate-50">
           <button
             className="rouded px-4 py-2 text-white bg-blue-600"
             onClick={() => addItem({ name: 'Produk Tes', unitPrice: 10000, qty: 2, unit: 'pcs' })}
@@ -42,7 +50,8 @@ function App() {
               </li>
             ))}
           </ul>
-        </section>
+        </section> */}
+
       </div>
     </main>
   )
